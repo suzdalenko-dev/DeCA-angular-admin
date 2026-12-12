@@ -49,7 +49,7 @@
       // // The Firebase SDK is initialized and available here!
       //
       firebase.auth().onAuthStateChanged(user => {
-        console.log(user);
+        // console.log(user);
       });
       // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
       // firebase.firestore().doc('/foo/bar').get().then(() => { });
@@ -66,11 +66,11 @@
         let app = firebase.app();
         let features = ['auth', 'database', 'firestore', 'functions', 'messaging', 'storage', 'analytics', 'remoteConfig', 'performance',]
           .filter(feature => typeof app[feature] === 'function');
-        console.log(app);
-        console.log(`Firebase SDK loaded with ${features.join(', ')}`);
+        // console.log(app);
+        // console.log(`Firebase SDK loaded with ${features.join(', ')}`);
       } catch (e) {
-        console.error(e);
-        console.log('Error loading the Firebase SDK, check the console.');
+        // console.error(e);
+        // console.log('Error loading the Firebase SDK, check the console.');
       }
     });
   </script>
@@ -95,14 +95,14 @@
     };
 
     // Initialize Firebase
-    console.log("Initializing Firebase...");
+    // console.log("Initializing Firebase...");
     const app = initializeApp(firebaseConfig);
-    console.log(app);
+    // console.log(app);
     const analytics = getAnalytics(app);
-    console.log(analytics);
+    // console.log(analytics);
     console.log(localStorage)
   </script>
 
-  <script src="/register-sw.js"></script>
+  <script src="x/register-sw.js"></script>
 </body>
 </html>

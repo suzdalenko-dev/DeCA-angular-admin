@@ -7,12 +7,14 @@ import { Environment } from '../../../core/services/environment';
   styleUrl: './verify.css',
   templateUrl: './verify.html',
 })
-export class Verify implements OnInit {
-  token = signal('');
-  message = signal('Procesando acceso..');
-  estado = signal('Iniciando')
-  user_email = signal(window.localStorage.getItem('userEmail') || '');
 
+export class Verify implements OnInit {
+  token      = signal('');
+  message    = signal('Procesando acceso..');
+  estado     = signal('Iniciando')
+  user_id    = window.localStorage.getItem('userId') || 0;
+  user_email = signal(window.localStorage.getItem('userEmail') || '');
+  
   ngOnInit(): void {
     const fragment = window.location.hash.substring(1);
     const params = new URLSearchParams(fragment);
@@ -27,7 +29,7 @@ export class Verify implements OnInit {
 
     this.message.set('Validando token de acceso...');
 
-    const url = `${Environment.apiUrl}put_token_get_jwt?token=${encodeURIComponent(token)}&email=${encodeURIComponent(this.user_email())}`;
+    const url = `${Environment.apiUrl}put_token_get_jwt?token=${encodeURIComponent(token)}&user_id=${this.user_id}&email=${encodeURIComponent(this.user_email())}`;
 
     fetch(url)
       .then(async response => {
