@@ -1,7 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+/*  You can add global styles to this file, and also import other style files 
+    transition: 0.5s;
+*/
 *{
     font-family: Consolas, monospace;
-    transition: 1s;
 }
 .link_a{
     text-decoration: none;
