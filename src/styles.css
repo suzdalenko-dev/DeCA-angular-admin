@@ -11,7 +11,6 @@
     color: black;
 }
 
-
 /* =========================================
    ESTILOS GLOBALES
 ========================================= */
@@ -154,4 +153,16 @@ body {
     .settings-footer {
         flex-direction: column;
     }
+}
+
+
+/* suzdalenko styles */
+.error_data_p{
+    background-color: rgb(84, 81, 81);
+    border-radius: 5px;
+}
+.error_data_span{
+    color: white;
+    display: block;
+    margin-left: 11px;
 }

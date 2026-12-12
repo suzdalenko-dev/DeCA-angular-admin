@@ -3,75 +3,46 @@
     <header class="settings-header">
         <span class="eyebrow">CONFIGURACIÓN</span>
         <h1>Mi empresa</h1>
-        <p class="subtitle">
-            Configura los datos de tu empresa y los vehículos
-            que utilizas en las operaciones de transporte.
-        </p>
+        <p class="subtitle">Configura los datos de tu empresa y los vehículos que utilizas en las operaciones de transporte.</p>
     </header>
     <section class="settings-section">
         <div class="section-header">
             <h2>Datos de la empresa</h2>
-            <p>
-                Estos datos aparecerán en los documentos DeCA.
-            </p>
+            <p>Estos datos aparecerán en los documentos DECA.</p>
+            @if(company_data_error()){
+                <br>
+                <p class="error_data_p"><span class="error_data_span">{{company_data_error()}}</span></p>
+            }
         </div>
         <form class="settings-form">
             <div class="form-group">
-                <label for="companyName">
-                    Razón social / Nombre de la empresa
-                </label>
-                <input
-                    type="text"
-                    id="companyName"
-                    name="companyName"
-                    placeholder="Nombre de la empresa">
+                <label for="companyName">Razón social / Nombre de la empresa</label>
+                <input type="text" id="companyName" name="companyName" placeholder="Nombre de la empresa" [(ngModel)]="company.companyName">
             </div>
             <div class="form-row">
                 <div class="form-group">
-                    <label for="country">
-                        País
-                    </label>
-                    <input
-                        type="text"
-                        id="country"
-                        name="country"
-                        placeholder="España">
+                    <label for="country">País</label>
+                    <input type="text" id="country" name="country" placeholder="España" [(ngModel)]="company.country">
                 </div>
                 <div class="form-group">
-                    <label for="taxId">
-                        NIF / CIF
-                    </label>
-                    <input
-                        type="text"
-                        id="taxId"
-                        name="taxId"
-                        placeholder="B12345678">
+                    <label for="taxId">NIF / CIF</label>
+                    <input type="text" id="taxId" name="taxId" placeholder="B12345678" [(ngModel)]="company.taxId">
                 </div>
             </div>
             <div class="form-group">
-                <label for="address">
-                    Dirección
-                </label>
-                <input
-                    type="text"
-                    id="address"
-                    name="address"
-                    placeholder="Dirección de la empresa">
+                <label for="address">Dirección</label>
+                <input type="text" id="address" name="address" placeholder="Dirección de la empresa" [(ngModel)]="company.address">
             </div>
             <div class="form-actions">
-                <button type="submit" class="btn-primary">
-                    Guardar datos
-                </button>
+                <button class="btn-primary" (click)="saveDateCompany()">Guardar datos</button>
             </div>
         </form>
     </section>
-    <section class="settings-section">
 
+    <section class="settings-section">
         <div class="section-header">
             <h2>Flota de vehículos</h2>
-            <p>
-                Registra los camiones y sus remolques asociados.
-            </p>
+            <p>Registra los camiones y sus remolques asociados.</p>
         </div>
 
         <div class="fleet-container">
