@@ -1,35 +1,7 @@
 
-.settings-page {
-    width: 100%;
-    max-width: 1150px;
-    margin: 0 auto;
-    padding: 0 35px 60px;
-    color: #555;
-    box-sizing: border-box;
-}
-
-/* CABECERA */
-
-.settings-header {
-    padding-bottom: 35px;
-    border-bottom: 1px solid #e5e5e5;
-    margin-bottom: 35px;
-}
-
-.settings-header h1 {
-    margin: 0;
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -1px;
-}
-
-.settings-header .subtitle {
-    max-width: 650px;
-    margin-top: 12px;
-    color: black;
-    font-size: 15px;
-    line-height: 1.7;
-}
+/* =========================================
+   PÁGINA DE CONFIGURACIÓN
+========================================= */
 
 /* SECCIONES */
 
@@ -43,10 +15,6 @@
 
 .section-header h2 {
     margin: 0 0 8px;
-    color: #222;
-    font-size: 20px;
-    font-weight: 650;
-    letter-spacing: -0.4px;
 }
 
 .section-header p {
@@ -58,9 +26,7 @@
 
 /* FORMULARIOS */
 
-.settings-form {
-    max-width: 850px;
-}
+
 
 .form-group {
     display: flex;
@@ -79,14 +45,13 @@
 .form-group input,
 .fleet-cell input {
     width: 100%;
-    height: 40px;
+    height: 30px;
     padding: 0 12px;
-    box-sizing: border-box;
     border: 1px solid #dedede;
     border-radius: 5px;
     outline: none;
     background: white;
-    color: #222;
+    color: black;
     font-family: inherit;
     font-size: 13px;
     transition: border-color 0.2s;
@@ -119,8 +84,8 @@
 .btn-primary,
 .btn-secondary,
 .btn-delete {
-    height: 37px;
-    padding: 0 18px;
+    height: 27px;
+    padding: 0 11px;
     border-radius: 5px;
     font-family: inherit;
     font-size: 13px;
@@ -215,37 +180,9 @@
     margin-top: 15px;
 }
 
-/* PIE DE PÁGINA */
-
-.settings-footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 45px;
-    padding-top: 20px;
-    border-top: 1px solid #e5e5e5;
-    color: #888;
-    font-size: 12px;
-}
-
 /* RESPONSIVE */
 
 @media (max-width: 700px) {
-
-    .settings-page {
-        padding: 30px 20px 45px;
-    }
-
-    .settings-header h1 {
-        font-size: 28px;
-    }
-
-    .settings-header .subtitle {
-        font-size: 14px;
-    }
-
-    .section-header h2 {
-        font-size: 18px;
-    }
 
     .form-row {
         grid-template-columns: 1fr;
@@ -274,11 +211,6 @@
     .fleet-action .btn-delete {
         width: 100%;
     }
-
-    .settings-footer {
-        flex-direction: column;
-        gap: 8px;
-    }
 }
 
 @media (max-width: 420px) {
@@ -290,5 +222,4 @@
     .fleet-action {
         grid-column: auto;
     }
-
 }

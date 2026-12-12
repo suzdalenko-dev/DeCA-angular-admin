@@ -1,54 +1,13 @@
 
-.about-page {
-    width: 100%;
-    max-width: 1150px;
-    margin: 0 auto;
-    padding: 0px 35px 60px;
-    color: #555;
-    box-sizing: border-box;
-}
-
-.about-header {
-    padding-bottom: 35px;
-    border-bottom: 1px solid #e5e5e5;
-    margin-bottom: 35px;
-}
-
-.eyebrow {
-    display: block;
-    margin-bottom: 14px;
-    color: #777;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-}
-
-.about-header h1 {
-    margin: 0;
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: -1.5px;
-}
-
-.subtitle {
-    max-width: 650px;
-    margin-top: 12px;
-    color: black ;
-    font-size: 17px;
-    line-height: 1.6;
-}
+/* =========================================
+   PÁGINA SOBRE EL PROYECTO
+========================================= */
 
 .about-section {
     margin-bottom: 38px;
 }
 
-.about-section h2,
-.about-contact h2 {
-    margin: 0 0 17px;
-    font-size: 21px;
-    font-weight: 650;
-    letter-spacing: -0.4px;
-}
+/* CONTENIDO */
 
 .about-section p,
 .about-contact p {
@@ -62,6 +21,8 @@
     color: #292929;
     font-weight: 600;
 }
+
+/* LISTAS */
 
 .feature-list {
     display: flex;
@@ -77,6 +38,8 @@
 .feature-list li {
     padding-left: 5px;
 }
+
+/* CONTACTO */
 
 .about-contact {
     margin-top: 45px;
@@ -99,35 +62,9 @@
     text-decoration: underline;
 }
 
-.about-footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 45px;
-    padding-top: 20px;
-    border-top: 1px solid #e5e5e5;
-    color: #888;
-    font-size: 12px;
-}
+/* RESPONSIVE */
 
 @media (max-width: 700px) {
-    .about-page {
-        padding: 30px 20px 45px;
-    }
-
-    .about-header h1 {
-        font-size: 32px;
-    }
-
-    .subtitle {
-        font-size: 15px;
-    }
-
-    .about-section h2,
-    .about-contact h2 {
-        font-size: 19px;
-    }
 
     .about-section p,
     .about-contact p,
@@ -137,9 +74,5 @@
 
     .about-contact {
         padding: 20px;
-    }
-
-    .about-footer {
-        flex-direction: column;
     }
 }
