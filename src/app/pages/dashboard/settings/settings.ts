@@ -22,6 +22,8 @@ export class Settings {
 
   saveDateCompany(): void{
     if(this.company.companyName.length > 5 && this.company.country.length > 3 && this.company.taxId.length > 5 && this.company.address.length > 11){
+      // aqui quiero envian datos a backend, con el beaber header token que ya tengo en localstorage
+      // la respuesta es el objeto user, vamos a añadir estos campos de empresa a clase User
 
       this.error_state.set('saved');
       this.company_data_info.set('Guardado');
