@@ -10,7 +10,8 @@ import { FormsModule } from '@angular/forms';
 
 export class Settings {
   
-  company_data_error = signal('');
+  error_state       = signal('')
+  company_data_info = signal('');
 
   company = {
     companyName: '',
@@ -20,15 +21,19 @@ export class Settings {
   };
 
   saveDateCompany(): void{
-    if(this.company.companyName.length > 5 && this.company.country.length > 5 && this.company.taxId.length > 5 && this.company.address.length > 11){
+    if(this.company.companyName.length > 5 && this.company.country.length > 3 && this.company.taxId.length > 5 && this.company.address.length > 11){
 
-      this.company_data_error.set('');
+      this.error_state.set('saved');
+      this.company_data_info.set('Guardado');
+
     } else {
-      this.company_data_error.set('Rellene los datos del formulario');
+      this.error_state.set('error');
+      this.company_data_info.set('Rellene los datos del formulario');
     }
 
+    setTimeout(() => { this.error_state.set(''); }, 22000);
+    
     console.log(this.company);
 
-    
   }
 }

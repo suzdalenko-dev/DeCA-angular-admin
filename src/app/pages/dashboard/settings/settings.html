@@ -9,9 +9,10 @@
         <div class="section-header">
             <h2>Datos de la empresa</h2>
             <p>Estos datos aparecerán en los documentos DECA.</p>
-            @if(company_data_error()){
-                <br>
-                <p class="error_data_p"><span class="error_data_span">{{company_data_error()}}</span></p>
+            @if(error_state() == 'saved'){
+                <br><p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
+            } @else if(error_state() == 'error'){
+                <br><p class="error_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
             }
         </div>
         <form class="settings-form">

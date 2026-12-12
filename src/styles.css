@@ -1,6 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 *{
     font-family: Consolas, monospace;
+    transition: 1s;
 }
 .link_a{
     text-decoration: none;
@@ -157,10 +158,15 @@ body {
 
 
 /* suzdalenko styles */
-.error_data_p{
-    background-color: rgb(84, 81, 81);
+.info_data_p{
+    background-color: green;
     border-radius: 5px;
 }
+.error_data_p{
+    background-color: red;
+    border-radius: 5px;
+}
+
 .error_data_span{
     color: white;
     display: block;
