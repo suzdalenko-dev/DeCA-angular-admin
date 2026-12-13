@@ -18,7 +18,11 @@ export class Login {
   clickContinue(): void {
     if(this.email.trim() && this.email.includes('@') && this.email.includes('.')) {
       this.leyendaInit.set('Comunicando..');
-      fetch(`${Environment.apiUrl}login?email=${this.email.trim()}&locate=${Environment.locate}`).then((r: any) => r.json()).then((r: any) => {
+      fetch(`${Environment.apiUrl}login`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: this.email.trim(), locate: Environment.locate})
+      }).then((r: any) => r.json()).then((r: any) => {
         if (r && r.user && r.user.id > 0 && r.user.email) {
             console.log(r.user)
             this.leyendaInit.set('Revise el correo');

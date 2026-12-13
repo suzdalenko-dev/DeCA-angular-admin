@@ -29,9 +29,11 @@ export class Verify implements OnInit {
 
     this.message.set('Validando token de acceso...');
 
-    const url = `${Environment.apiUrl}put_token_get_jwt?token=${encodeURIComponent(token)}&user_id=${this.user_id}&email=${encodeURIComponent(this.user_email())}`;
-
-    fetch(url)
+    fetch(`${Environment.apiUrl}put_token_get_jwt`,  {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: this.user_email().trim(), user_id: this.user_id, token: token})
+      })
       .then(async response => {
         if (!response.ok) { throw new Error(`Error HTTP ${response.status}`); }
         return await response.json();

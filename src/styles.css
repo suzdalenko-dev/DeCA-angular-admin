@@ -61,7 +61,7 @@ body {
     width: 100%;
     max-width: var(--page-max-width);
     margin: 0 auto;
-    padding: 0 35px 60px;
+    padding: 0 22px 0px;
     color: var(--color-text-secondary);
 }
 

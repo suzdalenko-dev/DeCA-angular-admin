@@ -63,6 +63,5 @@ export class Settings {
     setTimeout(() => { this.error_state.set(''); }, 22000);
     
     console.log(this.company);
-
   }
 }
