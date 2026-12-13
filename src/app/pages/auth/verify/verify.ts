@@ -32,7 +32,7 @@ export class Verify implements OnInit {
     fetch(`${Environment.apiUrl}put_token_get_jwt`,  {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({email: this.user_email().trim(), user_id: this.user_id, token: token})
+        body: JSON.stringify({email: this.user_email().trim(), userId: this.user_id, token: token})
       })
       .then(async response => {
         if (!response.ok) { throw new Error(`Error HTTP ${response.status}`); }
