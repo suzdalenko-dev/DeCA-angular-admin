@@ -4,6 +4,6 @@ import { Environment } from './environment';
 
 @Injectable({ providedIn: 'root' })
 
-export class Auth {
+export class Request {
     private http = inject(HttpClient);
 }

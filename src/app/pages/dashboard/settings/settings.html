@@ -13,6 +13,8 @@
                 <br><p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
             } @else if(error_state() == 'error'){
                 <br><p class="error_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
+            } @else if(error_state() == 'in_process'){
+                <br><p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
             }
         </div>
         <form class="settings-form">
@@ -34,9 +36,9 @@
                 <label for="address">Dirección</label>
                 <input type="text" id="address" name="address" placeholder="Dirección de la empresa" [(ngModel)]="company.address">
             </div>
-            <div class="form-actions">
-                <button class="btn-primary" (click)="saveDateCompany()">Guardar datos</button>
-            </div>
+                <div class="form-actions">
+                    <button class="btn-primary" (click)="saveDateCompany()">Guardar datos</button>
+                </div>
         </form>
     </section>
 
