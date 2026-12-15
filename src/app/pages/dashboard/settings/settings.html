@@ -1,26 +1,30 @@
-
 <section class="settings-page">
     <header class="settings-header">
         <span class="eyebrow">CONFIGURACIÓN</span>
         <h1>Mi empresa</h1>
-        <p class="subtitle">Configura los datos de tu empresa y los vehículos que utilizas en las operaciones de transporte.</p>
+        <p class="subtitle">Configura los datos de tu empresa y los vehículos que utilizas en las operaciones de
+            transporte.</p>
     </header>
     <section class="settings-section">
         <div class="section-header">
             <h2>Datos de la empresa</h2>
             <p>Estos datos aparecerán en los documentos DECA.</p>
             @if(error_state() == 'saved'){
-                <br><p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
+            <br>
+            <p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
             } @else if(error_state() == 'error'){
-                <br><p class="error_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
+            <br>
+            <p class="error_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
             } @else if(error_state() == 'in_process'){
-                <br><p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
+            <br>
+            <p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
             }
         </div>
         <form class="settings-form">
             <div class="form-group">
                 <label for="companyName">Razón social / Nombre de la empresa</label>
-                <input type="text" id="companyName" name="companyName" placeholder="Nombre de la empresa" [(ngModel)]="company.companyName">
+                <input type="text" id="companyName" name="companyName" placeholder="Nombre de la empresa"
+                    [(ngModel)]="company.companyName">
             </div>
             <div class="form-row">
                 <div class="form-group">
@@ -34,11 +38,12 @@
             </div>
             <div class="form-group">
                 <label for="address">Dirección</label>
-                <input type="text" id="address" name="address" placeholder="Dirección de la empresa" [(ngModel)]="company.address">
+                <input type="text" id="address" name="address" placeholder="Dirección de la empresa"
+                    [(ngModel)]="company.address">
             </div>
-                <div class="form-actions">
-                    <button class="btn-primary" (click)="saveDateCompany()">Guardar datos</button>
-                </div>
+            <div class="form-actions">
+                <button class="btn-primary" (click)="saveDateCompany()">Guardar datos</button>
+            </div>
         </form>
     </section>
 
@@ -49,75 +54,43 @@
         </div>
 
         <div class="fleet-container">
+
             <div class="fleet-row fleet-header">
                 <span>Camión</span>
                 <span>Remolque</span>
                 <span>Acción</span>
             </div>
 
-            <!-- VEHÍCULO 1 -->
+            @for (vehicle of trucks; track $index) {
+
             <div class="fleet-row">
 
                 <div class="fleet-cell">
                     <label>Camión</label>
-                    <input
-                        type="text"
-                        name="truck[]"
-                        value="1234 ABC"
-                        placeholder="Matrícula">
+                    <input type="text" name="truck_{{$index}}" placeholder="Matrícula" [(ngModel)]="vehicle.truck">
                 </div>
 
                 <div class="fleet-cell">
                     <label>Remolque</label>
-                    <input
-                        type="text"
-                        name="trailer[]"
-                        value="R-1234-BBC"
-                        placeholder="Opcional">
+                    <input type="text" name="trailer_{{$index}}" placeholder="Opcional" [(ngModel)]="vehicle.trailer">
                 </div>
 
                 <div class="fleet-action">
-                    <button type="button" class="btn-delete">
+                    <button type="button" class="btn-delete" (click)="deleteTruck($index)">
                         Eliminar
                     </button>
                 </div>
 
             </div>
 
-            <!-- VEHÍCULO 2 -->
-            <div class="fleet-row">
-
-                <div class="fleet-cell">
-                    <label>Camión</label>
-                    <input
-                        type="text"
-                        name="truck[]"
-                        value="5678 DEF"
-                        placeholder="Matrícula">
-                </div>
-
-                <div class="fleet-cell">
-                    <label>Remolque</label>
-                    <input
-                        type="text"
-                        name="trailer[]"
-                        placeholder="Opcional">
-                </div>
-
-                <div class="fleet-action">
-                    <button type="button" class="btn-delete">
-                        Eliminar
-                    </button>
-                </div>
-
-            </div>
+            }
 
         </div>
 
         <!-- AÑADIR VEHÍCULO -->
         <div class="fleet-footer">
 
-            <button type="button" class="btn-secondary">
+            <button type="button" class="btn-secondary" (click)="addTruck()">
                 + Añadir vehículo
             </button>
 
@@ -125,7 +98,7 @@
 
         <!-- GUARDAR FLOTA -->
         <div class="form-actions">
-            <button type="button" class="btn-primary">
+            <button type="button" class="btn-primary" (click)="saveFleet()">
                 Guardar flota
             </button>
         </div>
