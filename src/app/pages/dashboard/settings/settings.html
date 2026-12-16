@@ -9,16 +9,7 @@
         <div class="section-header">
             <h2>Datos de la empresa</h2>
             <p>Estos datos aparecerán en los documentos DECA.</p>
-            @if(error_state() == 'saved'){
-            <br>
-            <p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
-            } @else if(error_state() == 'error'){
-            <br>
-            <p class="error_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
-            } @else if(error_state() == 'in_process'){
-            <br>
-            <p class="info_data_p"><span class="error_data_span">{{company_data_info()}}</span></p>
-            }
+            @if(error_state() == 'error'){ <br><p class="error_data_p"><span class="error_data_span">{{company_data_info()}}</span></p> }
         </div>
         <form class="settings-form">
             <div class="form-group">
@@ -42,7 +33,7 @@
                     [(ngModel)]="company.address">
             </div>
             <div class="form-actions">
-                <button class="btn-primary" (click)="saveDateCompany()">Guardar datos</button>
+                <button class="btn-primary savecompany" (click)="saveDateCompany()">{{company_boton_info()}}</button>
             </div>
         </form>
     </section>
@@ -61,7 +52,7 @@
                 <span>Acción</span>
             </div>
 
-            @for (vehicle of trucks; track $index) {
+            @for (vehicle of trucks(); track $index) {
 
             <div class="fleet-row">
 
@@ -76,7 +67,7 @@
                 </div>
 
                 <div class="fleet-action">
-                    <button type="button" class="btn-delete" (click)="deleteTruck($index)">
+                    <button type="button" class="btn-delete" (click)="deleteLineTruck($index, vehicle.id)">
                         Eliminar
                     </button>
                 </div>
