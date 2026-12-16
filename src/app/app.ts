@@ -13,5 +13,4 @@ export class App {
   // arrancarmos el servicio de titulo global
   private pageTitle = inject(PageTitle);
 
-  alert(pageTitle)
 }
