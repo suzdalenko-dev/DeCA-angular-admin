@@ -17,7 +17,7 @@ export class Settings implements OnInit {
 
   error_state        = signal('')
   company_data_info  = signal('');
-  company_boton_info = signal('Guardar datos');
+  company_boton_info = signal('Guardar');
 
   company = {
     companyName: window.localStorage.getItem('userCompanyName') || '',
@@ -74,7 +74,7 @@ export class Settings implements OnInit {
       this.company_data_info.set('Rellene los datos del formulario');
     }
 
-    setTimeout(() => { this.error_state.set(''); this.company_boton_info.set('Guardar datos'); }, 22000);
+    setTimeout(() => { this.error_state.set(''); this.company_boton_info.set('Guardar'); }, 22000);
   }
 
   async loadData(): Promise<void> {
@@ -113,7 +113,8 @@ export class Settings implements OnInit {
   }
 
   /* Truck FORM */
-  trucks = signal<ITruck[]>([]);
+  trucks     = signal<ITruck[]>([]);
+  save_fleet = signal('Guardar');
 
   addTruck(): void {
     this.trucks.update(current => [...current, {id: null, truck: '', trailer: ''}]);
@@ -132,9 +133,12 @@ export class Settings implements OnInit {
 
   async saveFleet(): Promise<void>{
      try {
+      this.save_fleet.set('Guardando..');
       const response = await this.request.suzdalPost<any>('save_truck_data',  this.trucks());
       console.log(response)
       this.loadData();
+      this.save_fleet.set('Guardado');
+      setTimeout(() => {this.save_fleet.set('Guardar');}, 22000);
 
     } catch (error: any) {
       alert(error);

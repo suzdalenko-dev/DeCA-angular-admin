@@ -4,11 +4,13 @@ import { Login } from './pages/auth/login/login';
 export const routes: Routes = [
     {
         path: '',
-        component: Login
+        component: Login,
+        data: {title: "DECA | Crea tus DECA Gratis | Gestión documental inteligente y gratuita"}
     },
     {
         path: 'verify',
-        loadComponent: () => import('./pages/auth/verify/verify').then(m => m.Verify)
+        loadComponent: () => import('./pages/auth/verify/verify').then(m => m.Verify),
+        data: { title: 'Verify | Documento electrónico de Control Administrativo (DeCA)' }
     },
     // Dashboard
     {
@@ -22,19 +24,23 @@ export const routes: Routes = [
             },
             {
                 path: 'create-new-pdf-deca',
-                loadComponent: () => import('./pages/dashboard/create-new-pdf-deca/create-new-pdf-deca').then(m => m.CreateNewPdfDeca)
+                loadComponent: () => import('./pages/dashboard/create-new-pdf-deca/create-new-pdf-deca').then(m => m.CreateNewPdfDeca),
+                data: { title: 'Crear documento | Documento electrónico de Control Administrativo (DeCA)' }
             },
             {
                 path: 'pdfs-deca',
-                loadComponent: () => import('./pages/dashboard/pdfs-deca/pdfs-deca').then(m => m.PdfsDeca)
+                loadComponent: () => import('./pages/dashboard/pdfs-deca/pdfs-deca').then(m => m.PdfsDeca),
+                data: { title: 'Mis documentos | Documento electrónico de Control Administrativo (DeCA)' }
             },
             {
                 path: 'settings',
-                loadComponent: () => import('./pages/dashboard/settings/settings').then(m => m.Settings)
+                loadComponent: () => import('./pages/dashboard/settings/settings').then(m => m.Settings),
+                data: { title: 'Configuración | Documento electrónico de Control Administrativo (DeCA)' }
             },
             {
                 path: 'about-me',
-                loadComponent: () => import('./pages/dashboard/about-me/about-me').then(m => m.AboutMe)
+                loadComponent: () => import('./pages/dashboard/about-me/about-me').then(m => m.AboutMe),
+                data: { title: 'Sobre el proyecto | Documento electrónico de Control Administrativo (DeCA)' }
             },
             
         ]

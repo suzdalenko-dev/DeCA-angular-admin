@@ -17,8 +17,8 @@ export class Verify implements OnInit {
   
   ngOnInit(): void {
     const fragment = window.location.hash.substring(1);
-    const params = new URLSearchParams(fragment);
-    const token = params.get('token') || '';
+    const params   = new URLSearchParams(fragment);
+    const token    = params.get('token') || '';
     this.token.set(token);
 
     if (!token) {
