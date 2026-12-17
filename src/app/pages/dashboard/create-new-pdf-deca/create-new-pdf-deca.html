@@ -1,1 +1,438 @@
-<p>create-new-pdf-deca works!</p>
+
+<section class="create-deca-page">
+
+    <!-- CABECERA -->
+    <header class="create-deca-header">
+        <span class="eyebrow">DOCUMENTACIÓN DE TRANSPORTE</span>
+        <h1>Crear nuevo DECA</h1>
+        <p class="subtitle">
+            Introduce los datos del transporte, las recogidas y los repartos
+            para generar el documento.
+        </p>
+    </header>
+
+
+    <!-- 1. DATOS DEL DOCUMENTO -->
+    <section class="deca-section">
+
+        <div class="section-header">
+            <h2>Datos del documento</h2>
+            <p>Fechas de creación y realización del transporte.</p>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="createdAt">Fecha de creación</label>
+                <input
+                    type="date"
+                    id="createdAt"
+                    name="createdAt"
+                    [value]="deca.createdAt"
+                    readonly>
+                <small>Se establece automáticamente.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="transportDate">Fecha del transporte *</label>
+                <input
+                    type="date"
+                    id="transportDate"
+                    name="transportDate"
+                    [(ngModel)]="deca.transportDate"
+                    required>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 2. TRANSPORTISTA -->
+    <section class="deca-section">
+
+        <div class="section-header">
+            <h2>Transportista efectivo</h2>
+            <p>Empresa que realiza materialmente el transporte.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="carrierName">Razón social</label>
+            <input
+                type="text"
+                id="carrierName"
+                name="carrierName"
+                [(ngModel)]="deca.carrier.name"
+                readonly>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="carrierTaxId">NIF / CIF *</label>
+                <input
+                    type="text"
+                    id="carrierTaxId"
+                    name="carrierTaxId"
+                    [(ngModel)]="deca.carrier.taxId"
+                    readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="carrierAddress">Dirección</label>
+                <input
+                    type="text"
+                    id="carrierAddress"
+                    name="carrierAddress"
+                    [(ngModel)]="deca.carrier.address"
+                    readonly>
+            </div>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="truck">Camión *</label>
+                <select
+                    id="truck"
+                    name="truck"
+                    [(ngModel)]="deca.truckId"
+                    required>
+
+                    <option [ngValue]="null">Seleccionar camión</option>
+
+                    @for (vehicle of trucks(); track vehicle.id) {
+                        <option [ngValue]="vehicle.id">
+                            {{ vehicle.truck }}
+                            @if (vehicle.trailer) {
+                                - {{ vehicle.trailer }}
+                            }
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 3. CARGADOR CONTRACTUAL -->
+    <section class="deca-section">
+
+        <div class="section-header">
+            <h2>Cargador contractual</h2>
+            <p>
+                Persona o empresa que contrata directamente el transporte.
+                Puede ser distinta del propietario de la mercancía.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="shipperName">Razón social / Nombre *</label>
+            <input
+                type="text"
+                id="shipperName"
+                name="shipperName"
+                placeholder="Nombre de la empresa"
+                [(ngModel)]="deca.shipper.name"
+                required>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="shipperTaxId">NIF / CIF *</label>
+                <input
+                    type="text"
+                    id="shipperTaxId"
+                    name="shipperTaxId"
+                    placeholder="B12345678"
+                    [(ngModel)]="deca.shipper.taxId"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="shipperCountry">País</label>
+                <input
+                    type="text"
+                    id="shipperCountry"
+                    name="shipperCountry"
+                    placeholder="España"
+                    [(ngModel)]="deca.shipper.country">
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="shipperAddress">Domicilio *</label>
+            <input
+                type="text"
+                id="shipperAddress"
+                name="shipperAddress"
+                placeholder="Dirección completa"
+                [(ngModel)]="deca.shipper.address"
+                required>
+        </div>
+
+    </section>
+
+
+    <!-- 4. REPARTOS -->
+    <section class="deca-section">
+
+        <div class="section-header">
+            <h2>Repartos</h2>
+            <p>
+                Destinos donde se entrega la mercancía.
+                Puedes añadir tantos puntos de reparto como necesites.
+            </p>
+        </div>
+
+        <div class="operation-container">
+
+            @for (line of deca.deliveries; track $index) {
+
+                <div class="operation-card">
+
+                    <div class="operation-card-header">
+                        <h3>Reparto {{ $index + 1 }}</h3>
+
+                        <button
+                            type="button"
+                            class="btn-delete"
+                            (click)="deleteDelivery($index)">
+                            Eliminar
+                        </button>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>País *</label>
+                            <input
+                                type="text"
+                                name="deliveryCountry_{{$index}}"
+                                placeholder="España"
+                                [(ngModel)]="line.country"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dirección de entrega *</label>
+                            <input
+                                type="text"
+                                name="deliveryAddress_{{$index}}"
+                                placeholder="Dirección completa"
+                                [(ngModel)]="line.address"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Bultos</label>
+                            <input
+                                type="number"
+                                min="0"
+                                name="deliveryPackages_{{$index}}"
+                                placeholder="0"
+                                [(ngModel)]="line.packages">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Peso (kg) *</label>
+                            <input
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                name="deliveryWeight_{{$index}}"
+                                placeholder="0.00"
+                                [(ngModel)]="line.weightKg"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Naturaleza / Tipo de mercancía *</label>
+                        <input
+                            type="text"
+                            name="deliveryMaterial_{{$index}}"
+                            placeholder="Ej. Productos alimentarios"
+                            [(ngModel)]="line.material"
+                            required>
+                    </div>
+
+                </div>
+
+            }
+
+        </div>
+
+        <div class="section-footer">
+            <button
+                type="button"
+                class="btn-secondary"
+                (click)="addDelivery()">
+                + Añadir reparto
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- 5. RECOGIDAS -->
+    <section class="deca-section">
+
+        <div class="section-header">
+            <h2>Recogidas</h2>
+            <p>
+                Orígenes donde se recoge la mercancía.
+                Puedes añadir tantos puntos de recogida como necesites.
+            </p>
+        </div>
+
+        <div class="operation-container">
+
+            @for (line of deca.pickups; track $index) {
+
+                <div class="operation-card">
+
+                    <div class="operation-card-header">
+                        <h3>Recogida {{ $index + 1 }}</h3>
+
+                        <button
+                            type="button"
+                            class="btn-delete"
+                            (click)="deletePickup($index)">
+                            Eliminar
+                        </button>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>País *</label>
+                            <input
+                                type="text"
+                                name="pickupCountry_{{$index}}"
+                                placeholder="España"
+                                [(ngModel)]="line.country"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dirección de recogida *</label>
+                            <input
+                                type="text"
+                                name="pickupAddress_{{$index}}"
+                                placeholder="Dirección completa"
+                                [(ngModel)]="line.address"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Bultos</label>
+                            <input
+                                type="number"
+                                min="0"
+                                name="pickupPackages_{{$index}}"
+                                placeholder="0"
+                                [(ngModel)]="line.packages">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Peso (kg) *</label>
+                            <input
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                name="pickupWeight_{{$index}}"
+                                placeholder="0.00"
+                                [(ngModel)]="line.weightKg"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Naturaleza / Tipo de mercancía *</label>
+                        <input
+                            type="text"
+                            name="pickupMaterial_{{$index}}"
+                            placeholder="Ej. Productos alimentarios"
+                            [(ngModel)]="line.material"
+                            required>
+                    </div>
+
+                </div>
+
+            }
+
+        </div>
+
+        <div class="section-footer">
+            <button
+                type="button"
+                class="btn-secondary"
+                (click)="addPickup()">
+                + Añadir recogida
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- 6. OBSERVACIONES -->
+    <section class="deca-section">
+
+        <div class="section-header">
+            <h2>Observaciones</h2>
+            <p>Información adicional sobre el transporte.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="observations">Observaciones</label>
+            <textarea
+                id="observations"
+                name="observations"
+                rows="4"
+                placeholder="Observaciones, reservas u otras indicaciones..."
+                [(ngModel)]="deca.observations">
+            </textarea>
+        </div>
+
+    </section>
+
+
+    <!-- ACCIONES -->
+    <footer class="deca-actions">
+
+        <button type="button" class="btn-secondary">
+            Cancelar
+        </button>
+
+        <button
+            type="button"
+            class="btn-primary"
+            (click)="createDeca()">
+            Crear documento DECA
+        </button>
+
+    </footer>
+
+
+    <footer class="settings-footer">
+        <span>DECA · Documento electrónico de Control Administrativo</span>
+    </footer>
+
+</section>
