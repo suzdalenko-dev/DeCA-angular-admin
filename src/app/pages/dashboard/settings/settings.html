@@ -42,6 +42,9 @@
         <div class="section-header">
             <h2>Flota de vehículos</h2>
             <p>Registra los camiones y sus remolques asociados.</p>
+            @if(error_flota_vehiculos() || true){
+                <br><p class="error_data_p"><span class="error_data_span">{{error_flota_vehiculos()}}</span></p>
+            }
         </div>
 
         <div class="fleet-container">

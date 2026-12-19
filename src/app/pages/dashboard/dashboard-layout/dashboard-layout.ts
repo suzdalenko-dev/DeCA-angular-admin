@@ -38,4 +38,8 @@ export class DashboardLayout {
 
   user_email_signal = signal(window.localStorage.getItem('userEmail') || '');
   user_id_signal    = signal(window.localStorage.getItem('userId') || '');
+
+  openLoginPage(){
+    window.location.href = '/';
+  }
 }

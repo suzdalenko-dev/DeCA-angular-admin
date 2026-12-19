@@ -1,0 +1,275 @@
+
+/* =========================================
+   CREAR DOCUMENTO DECA
+========================================= */
+
+.create-deca-page {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 22px;
+    color: #555;
+}
+
+/* CABECERA */
+
+.create-deca-header {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 30px;
+}
+
+.create-deca-header h1 {
+    margin: 0;
+    color: #555;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.create-deca-header .subtitle {
+    margin-top: 10px;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* SECCIONES */
+
+.deca-section {
+    margin-bottom: 32px;
+}
+
+.section-header {
+    margin-bottom: 18px;
+}
+
+.section-header h2 {
+    margin: 0 0 7px;
+    color: #555;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+.section-header p {
+    margin: 0;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* FORMULARIOS */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    color: #333;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    padding: 0 9px;
+    border: 1px solid #dedede;
+    border-radius: 5px;
+    outline: none;
+    background: white;
+    color: #333;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s;
+}
+
+.form-group textarea {
+    height: auto;
+    min-height: 75px;
+    padding: 8px 9px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #777;
+}
+
+.form-group input[readonly] {
+    background: #f7f7f7;
+    color: #777;
+    cursor: default;
+}
+
+.form-group small {
+    color: #888;
+    font-size: 11px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* RECOGIDAS Y REPARTOS */
+
+.operation-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.operation-card {
+    padding: 14px 15px 2px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: white;
+}
+
+.operation-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #ededed;
+}
+
+.operation-card-header h3 {
+    margin: 0;
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* BOTONES */
+
+.btn-primary,
+.btn-secondary,
+.btn-delete {
+    height: 27px;
+    padding: 0 10px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+    border: 1px solid #222;
+    background: #222;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #444;
+    border-color: #444;
+}
+
+.btn-secondary {
+    border: 1px solid #ccc;
+    background: white;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+.btn-delete {
+    height: 25px;
+    padding: 0 8px;
+    border: 1px solid #e2e2e2;
+    background: white;
+    color: #777;
+}
+
+.btn-delete:hover {
+    border-color: #999;
+    background: #f5f5f5;
+    color: #222;
+}
+
+/* PIE DE SECCIÓN */
+
+.section-footer {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+/* ACCIONES */
+
+.deca-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e5e5;
+}
+
+/* PIE DE PÁGINA */
+
+.settings-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 35px;
+    margin-bottom: 11px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e5e5;
+    color: #888;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .create-deca-page {
+        padding: 25px 20px 35px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .deca-actions {
+        justify-content: flex-start;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .operation-card {
+        padding: 11px 10px 1px;
+    }
+
+    .deca-actions {
+        flex-wrap: wrap;
+    }
+
+}

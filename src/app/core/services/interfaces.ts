@@ -3,3 +3,10 @@ export interface ITruck {
     truck: string;
     trailer: string;
 }
+
+export interface IDecaOperation {
+  country: string;
+  address: string;
+  weightKg: number | null;
+  material: string;
+}

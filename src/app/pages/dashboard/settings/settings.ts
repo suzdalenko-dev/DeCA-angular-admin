@@ -65,7 +65,7 @@ export class Settings implements OnInit {
         
       } catch (error) {
         this.error_state.set('error');
-        this.company_data_info.set('No se pudieron guardar los datos');
+        this.company_data_info.set('No se pudieron guardar los datos / Inicie sesión, por favor');
         this.company_boton_info.set('Error');
       }
 
@@ -113,8 +113,9 @@ export class Settings implements OnInit {
   }
 
   /* Truck FORM */
-  trucks     = signal<ITruck[]>([]);
-  save_fleet = signal('Guardar');
+  trucks                = signal<ITruck[]>([]);
+  save_fleet            = signal('Guardar');
+  error_flota_vehiculos = signal('');
 
   addTruck(): void {
     this.trucks.update(current => [...current, {id: null, truck: '', trailer: ''}]);
@@ -138,10 +139,13 @@ export class Settings implements OnInit {
       console.log(response)
       this.loadData();
       this.save_fleet.set('Guardado');
-      setTimeout(() => {this.save_fleet.set('Guardar');}, 22000);
+      setTimeout(() => {
+        this.save_fleet.set('Guardar'); 
+        this.error_flota_vehiculos.set(''); 
+      }, 22000);
 
     } catch (error: any) {
-      alert(error);
+      this.error_flota_vehiculos.set(error + ' Inicie sesión, por favor');
     } 
   }
 }

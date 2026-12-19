@@ -1,0 +1,1 @@
+import{H as ov,N as ay,b as Ia,v as Ea}from"./main-Q2FCOF2F.js";var d=class a{static ɵfac=function(e){return new(e||a)};static ɵcmp=ay({type:a,selectors:[[`app-create-new-pdf-deca`]],decls:2,vars:0,template:function(e,p){e&1&&(Ea(0,`p`),ov(1,`create-new-pdf-deca works!`),Ia())},encapsulation:2})};export{d as CreateNewPdfDeca};

@@ -18,10 +18,10 @@
 
     <div class="sidebar-header">
 
-      <div class="logo">D</div>
+      <div class="logo hovered" (click)="openLoginPage()">D</div>
 
       @if (!sidebarCollapsed()) {
-        <span class="brand-name">DECA</span>
+        <span class="brand-name hovered" (click)="openLoginPage()">DECA</span>
       }
 
     </div>
