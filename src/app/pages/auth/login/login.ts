@@ -13,7 +13,8 @@ import { RouterLink } from '@angular/router';
 export class Login {
   
   email: string = localStorage.getItem('userEmail') || '';
-  leyendaInit = signal('Crear mis PDFs DECA Gratis');
+  leyendaInit   = signal('Crear mis PDFs DECA Gratis');
+  login_message = signal('Introduce tu correo electrónico para continuar.');
 
   clickContinue(): void {
     if(this.email.trim() && this.email.includes('@') && this.email.includes('.')) {
@@ -25,22 +26,27 @@ export class Login {
       }).then((r: any) => r.json()).then((r: any) => {
         if (r && r.user && r.user.id > 0 && r.user.email) {
             console.log(r.user)
-            this.leyendaInit.set('Revise el correo');
+            this.leyendaInit.set('Enlace enviado');
             console.log(this.leyendaInit);
             window.localStorage.setItem('userId', r.user.id);
             window.localStorage.setItem('userEmail', r.user.email);
-            alert('Correo enviado a: ' + r.user.email+'.\n Por favor, revise su bandeja de entrada y siga las instrucciones para completar el inicio de sesión.');
+            this.login_message.set('Correo enviado a: ' + r.user.email+'. Por favor, revise su bandeja de entrada y siga las instrucciones para completar el inicio de sesión.');
         } else {
             this.leyendaInit.set('Error');
-            alert('Error en el inicio de sesión: Respuesta inesperada del servidor.');
+            this.login_message.set('Error en el inicio de sesión: Respuesta inesperada del servidor.');
         }
       }).catch(e => {
         this.leyendaInit.set('Error');
-        alert('Error: ' + e);
+        this.login_message.set('Error: ' + e);
       });
     } else {
-      alert('Por favor, ingrese un correo electrónico válido.');
+     this.login_message.set('Por favor, ingrese un correo electrónico válido.');
      this.leyendaInit.set('Correo incorrecto');
     }
+
+    setTimeout(() => {
+      this.leyendaInit.set('Crear mis PDFs DECA Gratis');
+      this.login_message.set('Introduce tu correo electrónico para continuar.');
+    }, 22000);
   }
 }

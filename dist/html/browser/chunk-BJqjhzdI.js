@@ -1,1 +1,0 @@
-import{H as py,J as wa,K as uv,y as Da}from"./main-3CZKIZZP.js";var o=class a{static ɵfac=function(e){return new(e||a)};static ɵcmp=py({type:a,selectors:[[`app-pdfs-deca`]],decls:2,vars:0,template:function(e,p){e&1&&(Da(0,`p`),uv(1,`pdfs-deca works!`),wa())},encapsulation:2})};export{o as PdfsDeca};
