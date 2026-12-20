@@ -48,5 +48,6 @@ export class Login {
       this.leyendaInit.set('Crear mis PDFs DECA Gratis');
       this.login_message.set('Introduce tu correo electrónico para continuar.');
     }, 22000);
+
   }
 }
