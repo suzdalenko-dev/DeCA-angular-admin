@@ -131,10 +131,14 @@ export class CreateNewPdfDeca implements OnInit {
 
 
   // CREAR DOCUMENTO DECA
-  createDeca(): void {
-
+  async createDeca(): Promise<void> {
     if (!this.deca.transportDate) {
       alert('Indica la fecha del transporte.');
+      return;
+    }
+
+    if(this.deca.createdAt > this.deca.transportDate){
+      alert('La fecha de transporte debe ser igual o posterior a la fecha de creación del DECA');
       return;
     }
 
@@ -166,7 +170,7 @@ export class CreateNewPdfDeca implements OnInit {
       !line.country.trim() ||
       !line.address.trim() ||
       !line.material.trim() ||
-      line.weightKg === null ||
+      line.weightKg == null ||
       line.weightKg <= 0
     );
 
@@ -174,7 +178,7 @@ export class CreateNewPdfDeca implements OnInit {
       !line.country.trim() ||
       !line.address.trim() ||
       !line.material.trim() ||
-      line.weightKg === null ||
+      line.weightKg == null ||
       line.weightKg <= 0
     );
 
@@ -185,7 +189,8 @@ export class CreateNewPdfDeca implements OnInit {
 
     console.log(this.deca);
 
-    alert('Formulario validado. La operación de guardar y generar el PDF todavía está pendiente de implementar.');
+    const response = await this.request.suzdalPost<any>('save_new_deca', this.deca);
+  
   }
 
 }
