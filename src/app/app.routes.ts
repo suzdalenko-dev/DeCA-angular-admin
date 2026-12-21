@@ -42,6 +42,11 @@ export const routes: Routes = [
                 loadComponent: () => import('./pages/dashboard/about-me/about-me').then(m => m.AboutMe),
                 data: { title: 'Sobre el proyecto | Documento electrónico de Control Administrativo (DeCA)' }
             },
+            {
+                path: 'deca-detalle/:deca_id/:deca_numero',
+                loadComponent: () => import('./pages/dashboard/about-me/about-me').then(m => m.AboutMe),
+                data: { title: 'Deca detalle deca_id deca_numero' }
+            },
             
         ]
     },

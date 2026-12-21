@@ -178,3 +178,6 @@ body {
 .hovered:hover{
     cursor: pointer;
 }
+.create_doc{
+    width: 157px;
+}

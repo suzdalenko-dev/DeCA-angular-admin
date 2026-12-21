@@ -16,7 +16,8 @@ export class CreateNewPdfDeca implements OnInit {
 
   constructor(private request: Request) { }
 
-  trucks = signal<ITruck[]>([]);
+  trucks                = signal<ITruck[]>([]);
+  create_document_deca = signal('Crear documento DECA');
 
   deca = {
     createdAt: this.getToday(),
@@ -132,6 +133,7 @@ export class CreateNewPdfDeca implements OnInit {
 
   // CREAR DOCUMENTO DECA
   async createDeca(): Promise<void> {
+    /*
     if (!this.deca.transportDate) {
       alert('Indica la fecha del transporte.');
       return;
@@ -187,10 +189,20 @@ export class CreateNewPdfDeca implements OnInit {
       return;
     }
 
-    console.log(this.deca);
+    */
 
-    const response = await this.request.suzdalPost<any>('save_new_deca', this.deca);
-  
+    this.create_document_deca.set('Creando..');
+    try {
+      const response = await this.request.suzdalPost<any>('save_new_deca', this.deca);
+      this.create_document_deca.set('Creado');
+    } catch (e: unknown) {
+      this.create_document_deca.set('Error');
+      alert(e instanceof Error ? e.message : String(e));
+      this.create_document_deca.set('Crear documento DECA');
+    }
+      setTimeout(() => {
+      this.create_document_deca.set('Crear documento DECA');
+    }, 22000);
   }
 
 }
