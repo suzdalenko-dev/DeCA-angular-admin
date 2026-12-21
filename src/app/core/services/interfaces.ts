@@ -10,3 +10,11 @@ export interface IDecaOperation {
   weightKg: number | null;
   material: string;
 }
+
+interface IDecaDetail {
+  id: number;
+  decaNum: number;
+  createdAt: string;
+  transportDate: string;
+  decaUrl: string;
+}
