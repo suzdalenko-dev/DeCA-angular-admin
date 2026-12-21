@@ -44,8 +44,8 @@ export const routes: Routes = [
             },
             {
                 path: 'deca-detalle/:deca_id/:deca_numero',
-                loadComponent: () => import('./pages/dashboard/about-me/about-me').then(m => m.AboutMe),
-                data: { title: 'Deca detalle deca_id deca_numero' }
+                loadComponent: () => import('./pages/dashboard/deca-detalle/deca-detalle').then(m => m.DecaDetalle),
+                data: { title: 'Deca detalle Id:deca_id Num:deca_numero' }
             },
             
         ]
