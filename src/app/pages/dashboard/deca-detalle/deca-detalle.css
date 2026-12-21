@@ -1,0 +1,334 @@
+
+/* =========================================
+   DETALLE DECA
+========================================= */
+
+.deca-detail-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 22px 35px;
+    color: #555;
+}
+
+
+/* CABECERA */
+
+.detail-header {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #777;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #111;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+.detail-header h1 {
+    margin: 0;
+    color: #333;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.subtitle {
+    margin: 9px 0 0;
+    color: #777;
+    font-size: 12px;
+}
+
+.status {
+    padding: 6px 11px;
+    border: 1px solid #dedede;
+    border-radius: 20px;
+    color: #555;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* TARJETAS */
+
+.detail-card {
+    margin-bottom: 18px;
+    padding: 22px;
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.card-heading {
+    padding-bottom: 17px;
+    border-bottom: 1px solid #ededed;
+}
+
+.card-heading h2 {
+    margin: 0;
+    color: #333;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.card-heading p {
+    margin: 7px 0 0;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* CÓDIGO QR */
+
+.qr-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 10px 10px;
+    text-align: center;
+}
+
+.qr-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 245px;
+    height: 245px;
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: white;
+}
+
+.qr-image-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.qr-content h3 {
+    margin: 20px 0 0;
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.qr-description {
+    max-width: 450px;
+    margin: 9px 0 20px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* DOCUMENTO PDF */
+
+.pdf-document {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid #e9e9e9;
+    border-radius: 7px;
+}
+
+.pdf-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 6px;
+    background: #f6f1f1;
+    color: #a64b4b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pdf-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.pdf-info strong {
+    color: #444;
+    font-size: 12px;
+}
+
+.pdf-info span {
+    color: #999;
+    font-size: 10px;
+}
+
+.pdf-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+
+/* INFORMACIÓN */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    padding-top: 20px;
+}
+
+.detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.detail-field span {
+    color: #999;
+    font-size: 10px;
+}
+
+.detail-field strong {
+    color: #444;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* BOTONES */
+
+.btn-primary,
+.btn-secondary {
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+    border: 1px solid #222;
+    background: #222;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    border-color: #444;
+    background: #444;
+}
+
+.btn-secondary {
+    border: 1px solid #dedede;
+    background: #fff;
+    color: #444;
+}
+
+.btn-secondary:hover {
+    border-color: #aaa;
+    background: #f7f7f7;
+}
+
+
+/* ESTADOS */
+
+.detail-state {
+    padding: 35px 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.detail-state.error {
+    color: #b44;
+}
+
+
+/* PIE */
+
+.detail-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 35px;
+    padding-top: 17px;
+    border-top: 1px solid #e5e5e5;
+    color: #999;
+    font-size: 10px;
+}
+
+.detail-footer a {
+    color: #666;
+    text-decoration: none;
+}
+
+.detail-footer a:hover {
+    color: #111;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .deca-detail-page {
+        padding: 20px 15px 30px;
+    }
+
+    .detail-card {
+        padding: 16px;
+    }
+
+    .detail-header h1 {
+        font-size: 20px;
+    }
+
+    .qr-image-container {
+        width: 215px;
+        height: 215px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .pdf-actions {
+        justify-content: flex-start;
+    }
+
+    .detail-footer {
+        flex-direction: column;
+    }
+
+}

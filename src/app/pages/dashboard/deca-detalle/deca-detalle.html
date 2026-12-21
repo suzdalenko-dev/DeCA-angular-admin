@@ -1,1 +1,130 @@
-<p>deca-detalle works!</p>
+<section class="deca-detail-page">
+    @if (loading()) {
+        <div class="detail-state">
+            Cargando documento DECA...
+        </div>
+    } @else if (error()) {
+        <div class="detail-state error">
+            {{ error() }}
+        </div>
+        <a routerLink="/dashboard/pdfs-deca" class="back-link">
+            ← Volver a mis DECAs
+        </a>
+    } @else if (deca(); as item) {
+        <header class="detail-header">
+            <a routerLink="/dashboard/pdfs-deca" class="back-link">
+                ← Mis DECAs
+            </a>
+            <div class="header-content">
+                <div>
+                    <span class="eyebrow">DOCUMENTACIÓN DE TRANSPORTE</span>
+                    <h1>DECA n.º {{ item.decaNum }}</h1>
+                    <p class="subtitle">
+                        Documento generado correctamente.
+                    </p>
+                </div>
+                <span class="status">
+                    Generado
+                </span>
+            </div>
+        </header>
+        <section class="detail-card qr-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Código QR</h2>
+                    <p>
+                        Código de identificación y acceso al documento electrónico.
+                    </p>
+                </div>
+            </div>
+            <div class="qr-content">
+                <div class="qr-image-container">
+                    <img
+                        [src]="qrUrl()"
+                        alt="Código QR del DECA">
+                </div>
+                <h3>Tu documento, siempre contigo.</h3>
+                <p class="qr-description">
+                    Descarga el código QR y llévalo contigo durante el transporte.
+                    Podrá escanearse para consultar el documento electrónico.
+                </p>
+                <button
+                    type="button"
+                    class="btn-primary"
+                    (click)="downloadFile(qrUrl(), 'DECA-' + item.decaNum + '-QR.png')">
+                    <span>↓</span>
+                    Descargar código QR
+                </button>
+            </div>
+        </section>
+        <section class="detail-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Documento PDF</h2>
+                    <p>
+                        Documento completo con todos los datos del transporte y el QR incluido.
+                    </p>
+                </div>
+            </div>
+            <div class="pdf-document">
+                <div class="pdf-icon">
+                    PDF
+                </div>
+                <div class="pdf-info">
+                    <strong>DECA-{{ item.decaNum }}.pdf</strong>
+                    <span>
+                        Documento electrónico de Control Administrativo
+                    </span>
+                </div>
+            </div>
+            <div class="pdf-actions">
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    (click)="openPdf()">
+                    ↗ Ver PDF
+                </button>
+                <button
+                    type="button"
+                    class="btn-primary"
+                    (click)="downloadFile(pdfUrl(), 'DECA-' + item.decaNum + '.pdf')">
+                    ↓ Descargar PDF
+                </button>
+            </div>
+        </section>
+        <section class="detail-card">
+            <div class="card-heading">
+                <div>
+                    <h2>Información del documento</h2>
+                    <p>
+                        Datos generales del registro.
+                    </p>
+                </div>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-field">
+                    <span>Número DECA</span>
+                    <strong>{{ item.decaNum }}</strong>
+                </div>
+                <div class="detail-field">
+                    <span>Identificador</span>
+                    <strong>#{{ item.id }}</strong>
+                </div>
+                <div class="detail-field">
+                    <span>Fecha de creación</span>
+                    <strong>{{ item.createdAt }}</strong>
+                </div>
+                <div class="detail-field">
+                    <span>Fecha de transporte</span>
+                    <strong>{{ item.transportDate }}</strong>
+                </div>
+            </div>
+        </section>
+        <footer class="detail-footer">
+            <span>DECA · Gestión documental para el transporte</span>
+            <a routerLink="/dashboard/pdfs-deca">
+                Volver al listado
+            </a>
+        </footer>
+    }
+</section>
