@@ -134,7 +134,6 @@ export class CreateNewPdfDeca implements OnInit {
 
   // CREAR DOCUMENTO DECA
   async createDeca(): Promise<void> {
-    /*
     if (!this.deca.transportDate) {
       alert('Indica la fecha del transporte.');
       return;
@@ -190,9 +189,6 @@ export class CreateNewPdfDeca implements OnInit {
       return;
     }
 
-    */
-
-    console.log('START'); 
 
     if(this.currect_work){
       return;

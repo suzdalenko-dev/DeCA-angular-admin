@@ -1,10 +1,5 @@
 <section class="deca-detail-page">
-    @if(loader_state()){
-        <div class="detail-state">
-            Cargando documento DECA...
-        </div>
-    }
-        <a routerLink="/dashboard/pdfs-deca" class="back-link">← Mis DECAs</a>
+    <a routerLink="/dashboard/pdfs-deca" class="back-link">← Mis DECAs</a>
 
     @if (deca(); as documento){
         <header class="detail-header">
@@ -125,7 +120,7 @@
 
     } @else {
         <div>
-            Cargando..
+           {{loader_state()}}
         </div>
     }
 

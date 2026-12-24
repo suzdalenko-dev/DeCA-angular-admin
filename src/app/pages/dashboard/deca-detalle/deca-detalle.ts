@@ -24,7 +24,7 @@ export class DecaDetalle implements OnInit {
     return this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfUrl());
   }
 
-  loader_state = signal<boolean>(true);
+  loader_state = signal<string>('Cargando..');
   deca         = signal<IDecaDetail | null>(null);
   pdfUrl       = signal<string>(Environment.host);
   qrUrl        = signal<string>(Environment.host);
@@ -56,22 +56,21 @@ export class DecaDetalle implements OnInit {
       this.deca.set(null);
       const r = await this.request.suzdalPost<{deca: any}>('get_deca_by_id', { id: decaId });
       if(r && r.deca){
-        this.loader_state.set(false);
         this.deca.set(r.deca);
+        this.loader_state.set('loader_state');
+      } else {
+        this.loader_state.set('Archivo no encontrado..');
       }
 
-      console.log( r.deca )
-      console.log(Environment.host+r.deca.decaUrl)
 
       this.pdfUrl.set(Environment.host+r.deca.decaUrl);
       this.qrUrl.set(Environment.host+r.deca.decaUrl.replace('pdf', 'png'));
 
     } catch (e: unknown) {
-     // console.error('ERROR CARGANDO DECA:', e);
-     // this.error.set(e instanceof Error ? e.message : 'Error cargando el documento DECA.');
+     this.loader_state.set(e instanceof Error ? 'Error '+e.message : 'Error cargando el documento DECA.');
     }
     finally {
-      // this.loading.set(false);
+     
     }
   }
 
