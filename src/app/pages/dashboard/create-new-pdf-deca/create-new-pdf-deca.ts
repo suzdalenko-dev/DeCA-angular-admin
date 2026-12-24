@@ -27,6 +27,7 @@ export class CreateNewPdfDeca implements OnInit {
     carrier: {
       name: window.localStorage.getItem('userCompanyName') || '',
       taxId: window.localStorage.getItem('userTaxId') || '',
+      country: window.localStorage.getItem('userCountry') || '',
       address: window.localStorage.getItem('userAddress') || ''
     },
 
@@ -80,6 +81,7 @@ export class CreateNewPdfDeca implements OnInit {
 
         this.deca.carrier.name    = user.companyName || '';
         this.deca.carrier.taxId   = user.taxId || '';
+        this.deca.carrier.country = user.country || '';
         this.deca.carrier.address = user.address || '';
 
         window.localStorage.setItem('userCompanyName', this.deca.carrier.name);
