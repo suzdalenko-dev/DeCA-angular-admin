@@ -86,6 +86,7 @@ export class CreateNewPdfDeca implements OnInit {
 
         window.localStorage.setItem('userCompanyName', this.deca.carrier.name);
         window.localStorage.setItem('userTaxId', this.deca.carrier.taxId);
+        window.localStorage.setItem('userCountry', this.deca.carrier.country);
         window.localStorage.setItem('userAddress', this.deca.carrier.address);
 
         const truckArray: ITruck[] = (user.trucks ?? []).map((truck: any) => 
