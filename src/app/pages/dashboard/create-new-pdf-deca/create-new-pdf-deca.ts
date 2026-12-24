@@ -3,7 +3,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Request } from '../../../core/services/requests';
 import { ITruck, IDecaOperation } from '../../../core/services/interfaces';
-
+import { Router } from '@angular/router';
 
 @Component({
   imports: [FormsModule],
@@ -14,10 +14,11 @@ import { ITruck, IDecaOperation } from '../../../core/services/interfaces';
 
 export class CreateNewPdfDeca implements OnInit {
 
-  constructor(private request: Request) { }
+  constructor(private request: Request, private router: Router) { }
 
-  trucks                = signal<ITruck[]>([]);
+  trucks               = signal<ITruck[]>([]);
   create_document_deca = signal('Crear documento DECA');
+  currect_work         = false;
 
   deca = {
     createdAt: this.getToday(),
@@ -191,11 +192,27 @@ export class CreateNewPdfDeca implements OnInit {
 
     */
 
+    console.log('START'); 
+
+    if(this.currect_work){
+      return;
+    }
+    this.currect_work = true;
     this.create_document_deca.set('Creando..');
     try {
-      const response = await this.request.suzdalPost<any>('save_new_deca', this.deca);
-      this.create_document_deca.set('Creado');
+      const r = await this.request.suzdalPost<any>('save_new_deca', this.deca);
+      if(r && r.deca && Number(r.deca.userId) > 0 && Number(r.deca.decaNum) > 0 && Number(r.deca.id) > 0 && r.deca.decaUrl){
+       this.create_document_deca.set('Creado');
+       setTimeout(() => {
+        this.router.navigate(['/dashboard/deca-detalle', r.deca.userId, r.deca.decaNum, r.deca.id]);
+       }, 2000);
+      } else {
+        this.currect_work = false;
+        this.create_document_deca.set('Error desconocido');
+        alert('Error desconocido. \n Inténtelo otra vez, por favor.');
+      }
     } catch (e: unknown) {
+      this.currect_work = false;
       this.create_document_deca.set('Error');
       alert(e instanceof Error ? e.message : String(e));
       this.create_document_deca.set('Crear documento DECA');
@@ -206,3 +223,47 @@ export class CreateNewPdfDeca implements OnInit {
   }
 
 }
+
+/*^
+deca
+: 
+carrier
+: 
+"{\"name\":\"Suzdalenko S.L.\",\"taxid\":\"3333333333333333\",\"country\":null,\"address\":\"Barrio el traguezo 66 66\"}"
+createdAt
+: 
+"2026-12-22"
+decaNum
+: 
+11
+decaUrl
+: 
+"storage/5/2026/20261222_5_21_11_109.pdf"
+deliveries
+: 
+"[{\"country\":\"Espa\\u00F1a\",\"address\":\"\",\"weightkg\":null,\"material\":\"\"}]"
+id
+: 
+109
+observations
+: 
+""
+pickups
+: 
+"[{\"country\":\"Espa\\u00F1a\",\"address\":\"\",\"weightkg\":null,\"material\":\"\"}]"
+shipper
+: 
+"{\"name\":\"\",\"taxid\":\"\",\"country\":\"Espa\\u00F1a\",\"address\":\"\"}"
+transportDate
+: 
+"2026-12-22"
+truckData
+: 
+"{\"id\":21,\"truck\":\"22222222\",\"trailer\":\"3333333333\"}"
+truckId
+: 
+21
+userId
+: 
+5
+*/

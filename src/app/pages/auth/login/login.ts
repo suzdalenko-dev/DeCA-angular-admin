@@ -30,7 +30,7 @@ export class Login {
             console.log(this.leyendaInit);
             window.localStorage.setItem('userId', r.user.id);
             window.localStorage.setItem('userEmail', r.user.email);
-            this.login_message.set('Correo enviado a: ' + r.user.email+'. Por favor, revise su bandeja de entrada y siga las instrucciones para completar el inicio de sesión.');
+            this.login_message.set('Correo enviado a: <b>' + r.user.email+'</b>. <br> Por favor, revise su bandeja de entrada y siga las instrucciones para completar el inicio de sesión.');
         } else {
             this.leyendaInit.set('Error');
             this.login_message.set('Error en el inicio de sesión: Respuesta inesperada del servidor.');

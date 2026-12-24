@@ -11,10 +11,18 @@ export interface IDecaOperation {
   material: string;
 }
 
-interface IDecaDetail {
+export interface IDecaDetail {
   id: number;
   decaNum: number;
+  userId: number;
   createdAt: string;
   transportDate: string;
   decaUrl: string;
+  truckId: number;
+  carrier: string;
+  shipper: string;
+  truckData: string;
+  deliveries: string;
+  pickups: string;
+  observations: string;
 }

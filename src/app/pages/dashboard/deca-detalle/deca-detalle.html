@@ -1,24 +1,17 @@
 <section class="deca-detail-page">
-    @if (loading()) {
+    @if(loader_state()){
         <div class="detail-state">
             Cargando documento DECA...
         </div>
-    } @else if (error()) {
-        <div class="detail-state error">
-            {{ error() }}
-        </div>
-        <a routerLink="/dashboard/pdfs-deca" class="back-link">
-            ← Volver a mis DECAs
-        </a>
-    } @else if (deca(); as item) {
+    }
+        <a routerLink="/dashboard/pdfs-deca" class="back-link">← Mis DECAs</a>
+
+    @if (deca(); as documento){
         <header class="detail-header">
-            <a routerLink="/dashboard/pdfs-deca" class="back-link">
-                ← Mis DECAs
-            </a>
             <div class="header-content">
                 <div>
                     <span class="eyebrow">DOCUMENTACIÓN DE TRANSPORTE</span>
-                    <h1>DECA n.º {{ item.decaNum }}</h1>
+                    <h1>DECA n.º {{ documento.decaNum  }}</h1>
                     <p class="subtitle">
                         Documento generado correctamente.
                     </p>
@@ -51,7 +44,7 @@
                 <button
                     type="button"
                     class="btn-primary"
-                    (click)="downloadFile(qrUrl(), 'DECA-' + item.decaNum + '-QR.png')">
+                    (click)="downloadFile(qrUrl())">
                     <span>↓</span>
                     Descargar código QR
                 </button>
@@ -71,10 +64,12 @@
                     PDF
                 </div>
                 <div class="pdf-info">
-                    <strong>DECA-{{ item.decaNum }}.pdf</strong>
+                    <strong>{{ pdfUrl() }}</strong>
                     <span>
                         Documento electrónico de Control Administrativo
+                        {{pdfUrl()}}
                     </span>
+                    <iframe width="77" height="111" [src]="pdfSafeUrl()"></iframe>
                 </div>
             </div>
             <div class="pdf-actions">
@@ -87,7 +82,7 @@
                 <button
                     type="button"
                     class="btn-primary"
-                    (click)="downloadFile(pdfUrl(), 'DECA-' + item.decaNum + '.pdf')">
+                    (click)="downloadFile(pdfUrl())">
                     ↓ Descargar PDF
                 </button>
             </div>
@@ -104,27 +99,37 @@
             <div class="detail-grid">
                 <div class="detail-field">
                     <span>Número DECA</span>
-                    <strong>{{ item.decaNum }}</strong>
+                    <strong>{{ documento.decaNum }}</strong>
                 </div>
                 <div class="detail-field">
                     <span>Identificador</span>
-                    <strong>#{{ item.id }}</strong>
+                    <strong>#{{ documento.id }}</strong>
                 </div>
                 <div class="detail-field">
                     <span>Fecha de creación</span>
-                    <strong>{{ item.createdAt }}</strong>
+                    <strong>{{ documento.createdAt }}</strong>
                 </div>
                 <div class="detail-field">
                     <span>Fecha de transporte</span>
-                    <strong>{{ item.transportDate }}</strong>
+                    <strong>{{ documento.transportDate }}</strong>
                 </div>
             </div>
         </section>
+
         <footer class="detail-footer">
             <span>DECA · Gestión documental para el transporte</span>
             <a routerLink="/dashboard/pdfs-deca">
                 Volver al listado
             </a>
         </footer>
+
+    } @else {
+        <div>
+            Cargando..
+        </div>
     }
+
+
+        
+
 </section>

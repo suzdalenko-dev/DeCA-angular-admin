@@ -1,0 +1,1 @@
+import{I as av,J as oE,K as ja,w as Fa}from"./main-BHBBVPOT.js";var o=class a{static ɵfac=function(e){return new(e||a)};static ɵcmp=av({type:a,selectors:[[`app-pdfs-deca`]],decls:2,vars:0,template:function(e,p){e&1&&(Fa(0,`p`),oE(1,`pdfs-deca works!`),ja())},encapsulation:2})};export{o as PdfsDeca};
